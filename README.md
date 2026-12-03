@@ -73,9 +73,9 @@ flowchart LR
 
 支持流程图、时序图、类图、状态图、ER 图等 Mermaid 图表类型，并会自动适配站点的深浅色模式。图表工具栏支持放大、缩小和重置；放大后可用鼠标或触控拖拽浏览，也可按住 `Ctrl`/`Command` 配合滚轮缩放。
 
-## 文章评论
+## 评论
 
-文章末尾的 Giscus 评论存放在本仓库的 GitHub Discussions。读者通过 GitHub 登录后留言。
+文章和 About 页末尾的 Giscus 评论存放在本仓库的 GitHub Discussions。读者通过 GitHub 登录后留言。
 
 评论默认关联文章相对于 `docs/` 的文件路径（去掉 `.md`）。移动或重命名已有评论的文章时，在 frontmatter 中把 `commentId` 设为原标识，例如 `commentId: blog/2026/hello-world`。若文章已有 `commentId`，保留原值。设置 `comments: false` 可关闭单篇文章的评论区。
 

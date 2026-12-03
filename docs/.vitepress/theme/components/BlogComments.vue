@@ -8,11 +8,12 @@ const { page, frontmatter, isDark } = useData()
 const discussionTerm = computed(() => {
   const { relativePath, isNotFound } = page.value
   const isBlogPost = relativePath.startsWith('blog/') && relativePath !== 'blog/index.md'
-  if (isNotFound || !isBlogPost || frontmatter.value.comments === false) {
+  const { comments, commentId } = frontmatter.value
+  const commentsEnabled = comments === true || (isBlogPost && comments !== false)
+  if (isNotFound || !commentsEnabled) {
     return null
   }
 
-  const commentId = frontmatter.value.commentId
   const customTerm = typeof commentId === 'string' ? commentId.trim() : ''
   return customTerm || relativePath.replace(/\.md$/, '')
 })

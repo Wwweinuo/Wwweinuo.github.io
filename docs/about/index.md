@@ -1,5 +1,7 @@
 ---
 title: About
+comments: true
+commentId: about
 ---
 
 > 在自己的节奏里，慢慢成为更好的人。
