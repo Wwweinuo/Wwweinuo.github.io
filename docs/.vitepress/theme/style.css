@@ -529,6 +529,11 @@ a.archive-post:hover {
   margin: 0 auto;
 }
 
+.vp-doc .mermaid-diagram foreignObject p {
+  /* Match the inherited line height Mermaid uses to measure HTML labels. */
+  line-height: inherit;
+}
+
 .vp-doc .mermaid-toolbar {
   position: absolute;
   top: 8px;
