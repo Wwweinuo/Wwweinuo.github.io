@@ -15,6 +15,7 @@
   "author": "Wwweinuo",
   "license": "ISC",
   "devDependencies": {
+    "@giscus/vue": "^3.1.1",
     "@types/node": "^25.9.1",
     "hyperframes": "^0.6.76",
     "mermaid": "^11.16.1",

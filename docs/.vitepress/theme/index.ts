@@ -3,6 +3,7 @@ import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import HomePage from './components/HomePage.vue'
 import BackToTop from './components/BackToTop.vue'
+import BlogComments from './components/BlogComments.vue'
 import Tabs from './components/Tabs.vue'
 import { installMermaidInteractions } from './mermaid-interactions'
 import './style.css'
@@ -16,6 +17,7 @@ export default {
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {
+      'doc-after': () => h(BlogComments),
       'layout-bottom': () => h(BackToTop),
     })
   },
