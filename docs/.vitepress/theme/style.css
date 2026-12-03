@@ -494,6 +494,14 @@ a.archive-post:hover {
   scrollbar-width: thin;
 }
 
+.dark .vp-doc .mermaid-diagram {
+  background: var(--vp-c-bg-alt);
+}
+
+.dark .vp-doc .mermaid-viewport {
+  scrollbar-color: color-mix(in srgb, var(--vp-c-text-2) 60%, var(--vp-c-bg-alt)) transparent;
+}
+
 .vp-doc .mermaid-diagram:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 3px;
