@@ -45,6 +45,7 @@ export default withMermaid(defineConfig({
       { text: 'Blog', link: '/blog/' },
       { text: 'Archives', link: '/archives/' },
       { text: 'Tags', link: '/tags/' },
+      { text: 'Gallery', link: '/gallery/rikka/' },
       { text: 'Friends', link: '/friends/' },
       { text: 'About', link: '/about/' },
     ],
