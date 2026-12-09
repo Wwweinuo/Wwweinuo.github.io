@@ -42,12 +42,12 @@ export default withMermaid(defineConfig({
       provider: 'local',
     },
     nav: [
-      { text: 'Blog', link: '/blog/' },
-      { text: 'Archives', link: '/archives/' },
-      { text: 'Tags', link: '/tags/' },
-      { text: 'Gallery', link: '/gallery/rikka/' },
-      { text: 'Friends', link: '/friends/' },
-      { text: 'About', link: '/about/' },
+      { text: '博客', link: '/blog/' },
+      { text: '归档', link: '/archives/' },
+      { text: '标签', link: '/tags/' },
+      { text: '画廊', link: '/gallery/rikka/' },
+      { text: '友链', link: '/friends/' },
+      { text: '关于', link: '/about/' },
     ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Wwweinuo' },

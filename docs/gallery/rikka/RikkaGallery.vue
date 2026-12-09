@@ -24,18 +24,21 @@ async function preview(artwork: Artwork) {
 <template>
   <section class="gallery" aria-labelledby="gallery-title">
     <header class="gallery-header">
-      <img class="cover" :src="asset('aurora-rift.webp')" alt="" width="640" height="640" />
-      <div class="orbit" aria-hidden="true"></div>
+      <img class="cover" src="./rooftop-dusk.webp" alt="" width="2021" height="778" fetchpriority="high" />
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> 头像画廊</p>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> 中二病也要谈恋爱！</p>
         <h1 id="gallery-title">小鸟游<span>六花</span></h1>
-        <p class="spec">{{ artworks.length }} 张原图 <span aria-hidden="true">/</span> 1254 × 1254 px</p>
+        <p class="collection-name">邪王真眼 · 头像画廊</p>
         <a class="pack" :href="asset('rikka-avatars.zip')" download="六花头像.zip">
           <span class="download-icon" aria-hidden="true"></span>下载整套 ZIP
         </a>
       </div>
     </header>
 
+    <div class="collection-bar">
+      <h2>头像原图</h2>
+      <p class="spec">{{ artworks.length }} 张 <span aria-hidden="true">/</span> 1254 × 1254 px</p>
+    </div>
     <div class="works">
       <figure v-for="art in artworks" :key="art.slug">
         <a class="thumbnail" :href="asset(art.slug + '.png')"
@@ -45,7 +48,7 @@ async function preview(artwork: Artwork) {
         </a>
         <figcaption>
           <div>
-            <h2>{{ art.title }}</h2>
+            <h3>{{ art.title }}</h3>
             <p class="file-meta">PNG · {{ fileSize(art.bytes) }}</p>
           </div>
           <a class="download" :href="asset(art.slug + '.png')" :download="art.title + '.png'"
@@ -73,85 +76,82 @@ async function preview(artwork: Artwork) {
 <style scoped>
 /* Keep the gallery palette local to this route, including its page margins. */
 :global(.rikka-gallery-page) {
-  --gallery-bg: #f3f0f6;
-  --gallery-tint: #eae3f1;
-  --card-bg: #fcfafc;
-  --ink: #30293d;
-  --muted: #665e72;
-  --edge: #d9d0e1;
-  --accent: #6e485e;
+  --gallery-bg: #efedf7;
+  --gallery-tint: #ddd8ee;
+  --card-bg: #faf8ff;
+  --ink: #302847;
+  --muted: #645974;
+  --edge: #cac1d8;
+  --accent: #674368;
+  --starlight: #a491b7;
+  --metal: #95713d;
+  --vp-c-bg: var(--gallery-bg);
+  --vp-c-bg-alt: var(--card-bg);
+  --vp-c-bg-soft: var(--gallery-tint);
+  --vp-c-bg-elv: var(--card-bg);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--muted);
+  --vp-c-divider: var(--edge);
+  --vp-c-gutter: var(--edge);
+  --vp-nav-bg-color: var(--gallery-bg);
   --vp-c-brand-1: var(--accent);
-  --gold: #f1d59c;
+  --gold: #ffdfa4;
   --display-font: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
   background: var(--gallery-bg);
 }
 :global(.dark .rikka-gallery-page) {
-  --gallery-bg: #100f19;
-  --gallery-tint: #231d32;
-  --card-bg: #201d2c;
-  --ink: #f4edf8;
-  --muted: #b6aec4;
-  --edge: #433b51;
-  --accent: #e8c997;
+  --gallery-bg: #101124;
+  --gallery-tint: #29233e;
+  --card-bg: #1e1d34;
+  --ink: #f3efff;
+  --muted: #c0b6d2;
+  --edge: #48415d;
+  --accent: #efce8e;
+  --starlight: #706383;
+  --metal: #c0a37c;
 }
 :global(.rikka-gallery-page .VPContent) {
-  background: radial-gradient(ellipse at 55% 0%, var(--gallery-tint), transparent 70%), var(--gallery-bg);
+  background:
+    radial-gradient(circle at 22px 42px, var(--starlight) .65px, transparent 1.2px) 0 0 / 179px 147px,
+    radial-gradient(circle at 71px 19px, var(--starlight) .7px, transparent 1.2px) 0 0 / 113px 211px,
+    radial-gradient(ellipse at 70% 54%, var(--gallery-tint), transparent 76%), var(--gallery-bg);
 }
 .gallery {
-  max-width: 1280px;
-  margin: auto;
-  padding: clamp(18px, 3vw, 42px) clamp(16px, 4vw, 54px) clamp(40px, 6vw, 76px);
+  --gutter: max(clamp(18px, 5vw, 64px), calc((100% - 1180px) / 2));
+  padding-bottom: clamp(40px, 5vw, 72px);
   color: var(--ink);
 }
 .gallery-header {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #52455c;
-  border-radius: 8px;
-  color: #fff7f2;
-  background: radial-gradient(ellipse at 30% 115%, #3b294d, transparent 69%), #151323;
+  display: flex;
+  align-items: center;
+  min-height: clamp(350px, 35vw, 600px);
+  padding: 42px var(--gutter);
+  border-bottom: 1px solid var(--metal);
+  color: #fff9f2;
+  background: #151729;
 }
 .cover {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 69%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 46%;
-  mask-image: linear-gradient(to right, transparent, #000 37%);
+  object-position: 66% 43%;
 }
-.orbit {
-  position: absolute;
-  pointer-events: none;
-  top: -38%;
-  left: 1%;
-  width: 44%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #dfba8136;
-  outline: 1px solid #dfba812b;
-  outline-offset: 8px;
-  transform: rotate(-24deg);
-}
-.orbit::before, .orbit::after {
+.gallery-header::after {
   content: "";
   position: absolute;
-  border-radius: 50%;
-}
-.orbit::before { inset: 8%; border: 1px dashed #dfba813b; }
-.orbit::after {
-  left: 49%;
-  bottom: -3px;
-  width: 5px;
-  height: 5px;
-  background: var(--gold);
-  box-shadow: 0 0 10px 2px #e2af6d80;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #141528b8, transparent 59%), linear-gradient(0deg, #101124a8, transparent 28%);
 }
 .hero-copy {
   position: relative;
-  width: fit-content;
-  padding: clamp(36px, 4.5vw, 62px) clamp(24px, 4.3vw, 62px);
+  z-index: 1;
+  text-shadow: 0 2px 18px #10102699;
 }
 .eyebrow, .spec, .file-meta { margin: 0; }
 .eyebrow {
@@ -163,17 +163,33 @@ async function preview(artwork: Artwork) {
   letter-spacing: .18em;
 }
 .eyebrow::after { content: ""; width: 42px; height: 1px; background: #eac89180; }
-h1, h2 { font-family: var(--display-font); }
+h1, h2, h3, .collection-name { font-family: var(--display-font); }
 h1 {
   margin: 14px 0;
-  font-size: clamp(44px, 5.4vw, 76px);
+  font-size: clamp(44px, 5.6vw, 84px);
   font-weight: 700;
   letter-spacing: .035em;
   line-height: 1.1;
 }
 h1 span { color: var(--gold); }
-.spec { color: #e0d8e6; font-size: 14px; }
-.spec span { margin: 0 6px; color: #c4a1a0; }
+.collection-name { margin: 0; font-size: clamp(16px, 1.5vw, 21px); letter-spacing: .12em; }
+.collection-bar, .works { margin-inline: var(--gutter); }
+.collection-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: clamp(26px, 3vw, 40px);
+}
+.collection-bar::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--metal), var(--edge));
+}
+.spec { order: 2; color: var(--muted); font-size: 13px; }
+.spec span { margin: 0 4px; color: var(--metal); }
 .pack, .download {
   display: inline-flex;
   align-items: center;
@@ -186,9 +202,10 @@ h1 span { color: var(--gold); }
 .pack {
   margin-top: 24px;
   padding: 0 19px;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--gold);
   color: #302333;
+  text-shadow: none;
 }
 .pack:hover { background: #ffe9bd; }
 .download-icon {
@@ -212,16 +229,17 @@ h1 span { color: var(--gold); }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: clamp(16px, 2vw, 26px);
-  margin-top: clamp(20px, 2.5vw, 34px);
+  margin-top: 15px;
 }
 figure {
   min-width: 0;
   margin: 0;
   border: 1px solid var(--edge);
-  border-radius: 7px;
+  border-radius: 4px;
   background: var(--card-bg);
+  box-shadow: 0 7px 24px #14122615;
 }
-.thumbnail { display: block; overflow: hidden; border-radius: 6px 6px 0 0; cursor: zoom-in; }
+.thumbnail { display: block; overflow: hidden; border-radius: 3px 3px 0 0; border-bottom: 1px solid var(--metal); cursor: zoom-in; }
 .thumbnail img { display: block; width: 100%; height: auto; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .thumbnail img { transition: transform .35s ease; }
@@ -234,7 +252,7 @@ figcaption, .viewer-bar {
   gap: 12px;
 }
 figcaption { flex-wrap: wrap; padding: 14px clamp(12px, 1.4vw, 20px); }
-h2 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.35; }
+h2, h3 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.35; }
 .file-meta {
   margin-top: 4px;
   color: var(--muted);
@@ -249,15 +267,15 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.35
 .viewer {
   margin: auto;
   padding: 0;
-  border: 1px solid var(--edge);
-  border-radius: 8px;
+  border: 1px solid var(--metal);
+  border-radius: 4px;
   background: var(--card-bg);
   color: var(--ink);
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 24px);
   overflow: auto;
 }
-.viewer::backdrop { background: #0c0a17e8; }
+.viewer::backdrop { background: #0e1020eb; }
 .viewer-bar { padding: 4px 12px 4px 16px; }
 .viewer-bar button { min-height: 44px; padding: 0 10px; color: var(--muted); }
 .preview img {
@@ -267,23 +285,16 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.35
 }
 .preview > .download { margin: 2px 16px; }
 @media (max-width: 640px) {
-  .gallery { padding-inline: 16px; }
-  .gallery-header { display: flex; align-items: end; min-height: 360px; }
+  .gallery-header { display: block; min-height: 0; padding: 0; }
   .cover {
-    width: 100%;
-    height: 76%;
-    object-position: 50% 64%;
-    mask-image: linear-gradient(to bottom, #000 52%, transparent);
+    position: relative;
+    display: block;
+    object-position: 80% center;
+    height: clamp(220px, 65vw, 320px);
+    mask-image: linear-gradient(#000 86%, transparent);
   }
-  .gallery-header::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, #141021 2%, #141021eb 20%, transparent 70%);
-    pointer-events: none;
-  }
-  .orbit { display: none; }
-  .hero-copy { z-index: 1; padding: 22px; }
+  .gallery-header::after { display: none; }
+  .hero-copy { padding: 4px var(--gutter) 24px; }
   h1 { margin: 6px 0; }
   .pack { margin-top: 14px; }
 }
