@@ -7,6 +7,7 @@ import './gallery.css'
 <template>
   <section class="album-index" aria-labelledby="gallery-title">
     <h1 id="gallery-title">画廊</h1>
+    <p class="source-note">画廊里有些图片是我收藏的他人作品，因为喜欢，想和大家分享。</p>
     <div class="albums">
       <a v-for="album in albums" :key="album.slug" :href="albumUrl(album)" :class="['album', album.slug]">
         <img :src="withBase(album.cover)" alt="" />
@@ -27,8 +28,14 @@ import './gallery.css'
   padding: clamp(32px, 5vw, 72px) clamp(18px, 4vw, 32px);
 }
 h1, h2 { font-family: var(--display-font); font-weight: 700; line-height: 1.15; }
-h1 { margin-bottom: 24px; color: var(--ink); font-size: clamp(36px, 5vw, 60px); }
-.albums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+h1 { color: var(--ink); font-size: clamp(36px, 5vw, 60px); }
+.source-note {
+  margin-block: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.albums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 24px; }
 .album {
   position: relative;
   display: flex;
