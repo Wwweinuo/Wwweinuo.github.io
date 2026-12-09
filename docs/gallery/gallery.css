@@ -1,0 +1,41 @@
+.gallery-page {
+  --gallery-bg: #efedf7;
+  --gallery-tint: #ddd8ee;
+  --card-bg: #faf8ff;
+  --ink: #302847;
+  --muted: #645974;
+  --edge: #cac1d8;
+  --accent: #674368;
+  --starlight: #a491b7;
+  --metal: #95713d;
+  --vp-c-bg: var(--gallery-bg);
+  --vp-c-bg-alt: var(--card-bg);
+  --vp-c-bg-soft: var(--gallery-tint);
+  --vp-c-bg-elv: var(--card-bg);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--muted);
+  --vp-c-divider: var(--edge);
+  --vp-c-gutter: var(--edge);
+  --vp-nav-bg-color: var(--gallery-bg);
+  --vp-c-brand-1: var(--accent);
+  --gold: #ffdfa4;
+  --display-font: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  background: var(--gallery-bg);
+}
+.dark .gallery-page {
+  --gallery-bg: #101124;
+  --gallery-tint: #29233e;
+  --card-bg: #1e1d34;
+  --ink: #f3efff;
+  --muted: #c0b6d2;
+  --edge: #48415d;
+  --accent: #efce8e;
+  --starlight: #706383;
+  --metal: #c0a37c;
+}
+.gallery-page .VPContent {
+  background:
+    radial-gradient(circle at 22px 42px, var(--starlight) .65px, transparent 1.2px) 0 0 / 179px 147px,
+    radial-gradient(circle at 71px 19px, var(--starlight) .7px, transparent 1.2px) 0 0 / 113px 211px,
+    radial-gradient(ellipse at 70% 54%, var(--gallery-tint), transparent 76%), var(--gallery-bg);
+}

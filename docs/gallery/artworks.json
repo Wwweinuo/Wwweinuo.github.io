@@ -1,0 +1,190 @@
+{
+  "rikka": [
+    {
+      "file": "mirror-sea.png",
+      "name": "镜海逆流.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2819780,
+      "alt": "六花伸手触碰月光下的镜海，镜面从指尖裂开"
+    },
+    {
+      "file": "crimson-clocktower.png",
+      "name": "绯焰钟楼.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2848194,
+      "alt": "六花手持黑伞回望，夕阳穿过钟楼破碎的彩窗"
+    },
+    {
+      "file": "aurora-rift.png",
+      "name": "极光裂界.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2845815,
+      "alt": "极光下的冰原裂开，六花的金瞳和掌心的火星同时亮起"
+    },
+    {
+      "file": "rikka.png",
+      "name": "六花.png",
+      "width": 1280,
+      "height": 960,
+      "bytes": 1073580,
+      "alt": "六花抬头望向伸到眼前的手"
+    },
+    {
+      "file": "rikka-01.jpg",
+      "name": "六花1.jpg",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 600425,
+      "alt": "月光下，六花戴着眼罩闭目入睡"
+    },
+    {
+      "file": "rikka-02.jpg",
+      "name": "六花2.jpg",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 633411,
+      "alt": "六花侧身回望，双手抱在胸前"
+    },
+    {
+      "file": "rikka-03.jpg",
+      "name": "六花3.jpg",
+      "width": 615,
+      "height": 540,
+      "bytes": 132651,
+      "alt": "六花在黑板前笑着比出剪刀手"
+    },
+    {
+      "file": "rikka-04.jpg",
+      "name": "六花4.jpg",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 89705,
+      "alt": "六花戴着眼罩，胸前系着红色蝴蝶结"
+    },
+    {
+      "file": "rikka-05.jpg",
+      "name": "六花5.jpg",
+      "width": 519,
+      "height": 531,
+      "bytes": 47225,
+      "alt": "六花侧过脸，朝镜头竖起拇指"
+    },
+    {
+      "file": "rikka-06.png",
+      "name": "六花6.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1729104,
+      "alt": "窗边的六花戴着白色眼罩，握拳竖起拇指"
+    },
+    {
+      "file": "rikka-07.png",
+      "name": "六花7.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1668564,
+      "alt": "暮色中的六花站在窗边，背后是紫色天空"
+    },
+    {
+      "file": "rikka-08.png",
+      "name": "六花8.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2756626,
+      "alt": "六花抬手靠近金色眼瞳，身后环绕金色与蓝色光芒"
+    },
+    {
+      "file": "rikka-09.png",
+      "name": "六花9.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3068967,
+      "alt": "六花撑着黑伞，在青紫色光影中回头"
+    },
+    {
+      "file": "chunibyo-01.png",
+      "name": "中二病1.jpg",
+      "width": 927,
+      "height": 1149,
+      "bytes": 1374180,
+      "alt": "上下两格的合成图，上格为新闻照片，下格为动画角色重现同一姿势"
+    }
+  ],
+  "keqing": [
+    {
+      "file": "keqing-01.jpeg",
+      "name": "刻晴1.jpeg",
+      "width": 1692,
+      "height": 2914,
+      "bytes": 2146180,
+      "alt": "穿制服的刻晴倚在花枝映照的窗边"
+    },
+    {
+      "file": "keqing-02.jpeg",
+      "name": "刻晴2.jpeg",
+      "width": 2874,
+      "height": 6015,
+      "bytes": 4272894,
+      "alt": "秋色中，刻晴身着浅色衣裙侧身回望"
+    },
+    {
+      "file": "keqing-03.jpeg",
+      "name": "刻晴3.jpeg",
+      "width": 3545,
+      "height": 7273,
+      "bytes": 6727089,
+      "alt": "刻晴立在浅蓝色花枝与明亮的光影间"
+    },
+    {
+      "file": "keqing-04.jpeg",
+      "name": "刻晴4.jpeg",
+      "width": 3514,
+      "height": 7210,
+      "bytes": 6290593,
+      "alt": "白衬衫的刻晴站在洒满日光的树影下"
+    },
+    {
+      "file": "keqing-05.jpg",
+      "name": "刻晴5.jpg",
+      "width": 4258,
+      "height": 6000,
+      "bytes": 16552320,
+      "alt": "刻晴手执长剑，紫色雷光在身旁环绕"
+    },
+    {
+      "file": "keqing-06.jpg",
+      "name": "刻晴6.jpg",
+      "width": 1533,
+      "height": 2300,
+      "bytes": 886951,
+      "alt": "鲜花环绕着身穿盛装的刻晴"
+    },
+    {
+      "file": "keqing-07.jpg",
+      "name": "刻晴7.jpg",
+      "width": 1200,
+      "height": 1719,
+      "bytes": 1869759,
+      "alt": "刻晴手持发光的紫色长剑，衣带在身边扬起"
+    },
+    {
+      "file": "keqing-08.avif",
+      "name": "刻晴8.avif",
+      "width": 1052,
+      "height": 2104,
+      "bytes": 68983,
+      "alt": "白色背景上，刻晴身穿红白配色的衣装"
+    },
+    {
+      "file": "keqing-ayaka.jpg",
+      "name": "刻晴凌华.jpg",
+      "width": 2904,
+      "height": 5912,
+      "bytes": 11988238,
+      "alt": "刻晴与绫华并肩，身影映在浅色水面上"
+    }
+  ]
+}

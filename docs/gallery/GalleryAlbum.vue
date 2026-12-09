@@ -1,15 +1,11 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import { withBase } from 'vitepress'
+import { albumUrl, artworkTitle, fileFormat, thumbnailFile, type Album, type Artwork } from './albums'
+import './gallery.css'
 
-const artworks = [
-  { title: '镜海逆流', slug: 'mirror-sea', bytes: 2819780, alt: '六花伸手触碰月光下的镜海，镜面从指尖裂开' },
-  { title: '绯焰钟楼', slug: 'crimson-clocktower', bytes: 2848194, alt: '六花手持黑伞回望，夕阳穿过钟楼破碎的彩窗' },
-  { title: '极光裂界', slug: 'aurora-rift', bytes: 2845815, alt: '极光下的冰原裂开，六花的金瞳和掌心的火星同时亮起' },
-]
-type Artwork = typeof artworks[number]
-
-const asset = (filename: string) => withBase('/gallery/rikka/files/' + filename)
+const props = defineProps<{ album: Album }>()
+const asset = (file: string) => albumUrl(props.album) + 'files/' + file
 const fileSize = (bytes: number) => (bytes / 1024 ** 2).toFixed(2) + ' MiB'
 const dialog = ref<HTMLDialogElement>()
 const selected = ref<Artwork>()
@@ -22,37 +18,38 @@ async function preview(artwork: Artwork) {
 </script>
 
 <template>
-  <section class="gallery" aria-labelledby="gallery-title">
+  <section :class="['gallery', album.slug]" aria-labelledby="gallery-title">
     <header class="gallery-header">
-      <img class="cover" src="./rooftop-dusk.webp" alt="" width="2021" height="778" fetchpriority="high" />
+      <img class="cover" :src="withBase(album.cover)" alt="" fetchpriority="high" />
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> 中二病也要谈恋爱！</p>
-        <h1 id="gallery-title">小鸟游<span>六花</span></h1>
-        <p class="collection-name">邪王真眼 · 头像画廊</p>
-        <a class="pack" :href="asset('rikka-avatars.zip')" download="六花头像.zip">
+        <p class="eyebrow"><a :href="withBase('/gallery/')">画廊</a><span aria-hidden="true">/</span>{{ album.series }}</p>
+        <h1 id="gallery-title" v-if="album.slug === 'rikka'">小鸟游<span>六花</span></h1>
+        <h1 id="gallery-title" v-else>{{ album.name }}</h1>
+        <p class="collection-name">{{ album.subtitle }}</p>
+        <a class="pack" :href="asset(album.archive)" :download="album.archiveName">
           <span class="download-icon" aria-hidden="true"></span>下载整套 ZIP
         </a>
       </div>
     </header>
 
     <div class="collection-bar">
-      <h2>头像原图</h2>
-      <p class="spec">{{ artworks.length }} 张 <span aria-hidden="true">/</span> 1254 × 1254 px</p>
+      <h2>相册作品</h2>
+      <p class="spec">{{ album.artworks.length }} 张</p>
     </div>
     <div class="works">
-      <figure v-for="art in artworks" :key="art.slug">
-        <a class="thumbnail" :href="asset(art.slug + '.png')"
-           :aria-label="'查看大图：' + art.title" aria-haspopup="dialog"
+      <figure v-for="art in album.artworks" :key="art.file">
+        <a class="thumbnail" :href="asset(art.file)"
+           :aria-label="'查看大图：' + artworkTitle(art)" aria-haspopup="dialog"
            @click.exact.prevent="preview(art)">
-          <img :src="asset(art.slug + '.webp')" :alt="art.alt" width="640" height="640" />
+          <img :src="asset(thumbnailFile(art))" :alt="art.alt" :width="art.width" :height="art.height" loading="lazy" decoding="async" />
         </a>
         <figcaption>
           <div>
-            <h3>{{ art.title }}</h3>
-            <p class="file-meta">PNG · {{ fileSize(art.bytes) }}</p>
+            <h3>{{ artworkTitle(art) }}</h3>
+            <p class="file-meta">{{ art.width }} × {{ art.height }} · {{ fileFormat(art) }} · {{ fileSize(art.bytes) }}</p>
           </div>
-          <a class="download" :href="asset(art.slug + '.png')" :download="art.title + '.png'"
-             :aria-label="'下载原图：' + art.title"><span class="download-icon" aria-hidden="true"></span>下载原图</a>
+          <a class="download" :href="asset(art.file)" :download="art.name"
+             :aria-label="'下载原图：' + artworkTitle(art)"><span class="download-icon" aria-hidden="true"></span>下载原图</a>
         </figcaption>
       </figure>
     </div>
@@ -61,12 +58,12 @@ async function preview(artwork: Artwork) {
             @click.self="dialog?.close()" @close="selected = undefined">
       <div v-if="selected" class="preview">
         <div class="viewer-bar">
-          <h2 id="preview-title">{{ selected.title }}</h2>
+          <h2 id="preview-title">{{ artworkTitle(selected) }}</h2>
           <button type="button" autofocus @click="dialog?.close()">关闭</button>
         </div>
-        <img :src="asset(selected.slug + '.png')" :alt="selected.alt" width="1254" height="1254" />
-        <a class="download" :href="asset(selected.slug + '.png')" :download="selected.title + '.png'">
-          <span class="download-icon" aria-hidden="true"></span>下载原图 PNG · {{ fileSize(selected.bytes) }}
+        <img :src="asset(selected.file)" :alt="selected.alt" :width="selected.width" :height="selected.height" />
+        <a class="download" :href="asset(selected.file)" :download="selected.name">
+          <span class="download-icon" aria-hidden="true"></span>下载原图 {{ fileFormat(selected) }} · {{ fileSize(selected.bytes) }}
         </a>
       </div>
     </dialog>
@@ -74,48 +71,6 @@ async function preview(artwork: Artwork) {
 </template>
 
 <style scoped>
-/* Keep the gallery palette local to this route, including its page margins. */
-:global(.rikka-gallery-page) {
-  --gallery-bg: #efedf7;
-  --gallery-tint: #ddd8ee;
-  --card-bg: #faf8ff;
-  --ink: #302847;
-  --muted: #645974;
-  --edge: #cac1d8;
-  --accent: #674368;
-  --starlight: #a491b7;
-  --metal: #95713d;
-  --vp-c-bg: var(--gallery-bg);
-  --vp-c-bg-alt: var(--card-bg);
-  --vp-c-bg-soft: var(--gallery-tint);
-  --vp-c-bg-elv: var(--card-bg);
-  --vp-c-text-1: var(--ink);
-  --vp-c-text-2: var(--muted);
-  --vp-c-divider: var(--edge);
-  --vp-c-gutter: var(--edge);
-  --vp-nav-bg-color: var(--gallery-bg);
-  --vp-c-brand-1: var(--accent);
-  --gold: #ffdfa4;
-  --display-font: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
-  background: var(--gallery-bg);
-}
-:global(.dark .rikka-gallery-page) {
-  --gallery-bg: #101124;
-  --gallery-tint: #29233e;
-  --card-bg: #1e1d34;
-  --ink: #f3efff;
-  --muted: #c0b6d2;
-  --edge: #48415d;
-  --accent: #efce8e;
-  --starlight: #706383;
-  --metal: #c0a37c;
-}
-:global(.rikka-gallery-page .VPContent) {
-  background:
-    radial-gradient(circle at 22px 42px, var(--starlight) .65px, transparent 1.2px) 0 0 / 179px 147px,
-    radial-gradient(circle at 71px 19px, var(--starlight) .7px, transparent 1.2px) 0 0 / 113px 211px,
-    radial-gradient(ellipse at 70% 54%, var(--gallery-tint), transparent 76%), var(--gallery-bg);
-}
 .gallery {
   --gutter: max(clamp(18px, 5vw, 64px), calc((100% - 1180px) / 2));
   padding-bottom: clamp(40px, 5vw, 72px);
@@ -141,6 +96,13 @@ async function preview(artwork: Artwork) {
   object-fit: cover;
   object-position: 66% 43%;
 }
+.keqing .gallery-header { background: linear-gradient(108deg, #1c1830, #463358); }
+.keqing .cover {
+  left: auto;
+  width: 66%;
+  object-position: 50% 13%;
+  mask-image: linear-gradient(90deg, transparent, #000 35%);
+}
 .gallery-header::after {
   content: "";
   position: absolute;
@@ -163,6 +125,7 @@ async function preview(artwork: Artwork) {
   letter-spacing: .18em;
 }
 .eyebrow::after { content: ""; width: 42px; height: 1px; background: #eac89180; }
+.eyebrow a:hover { text-decoration: underline; }
 h1, h2, h3, .collection-name { font-family: var(--display-font); }
 h1 {
   margin: 14px 0;
@@ -189,7 +152,6 @@ h1 span { color: var(--gold); }
   background: linear-gradient(90deg, var(--metal), var(--edge));
 }
 .spec { order: 2; color: var(--muted); font-size: 13px; }
-.spec span { margin: 0 4px; color: var(--metal); }
 .pack, .download {
   display: inline-flex;
   align-items: center;
@@ -240,7 +202,9 @@ figure {
   box-shadow: 0 7px 24px #14122615;
 }
 .thumbnail { display: block; overflow: hidden; border-radius: 3px 3px 0 0; border-bottom: 1px solid var(--metal); cursor: zoom-in; }
-.thumbnail img { display: block; width: 100%; height: auto; }
+.thumbnail { aspect-ratio: 1; background: var(--gallery-tint); }
+.keqing .thumbnail { aspect-ratio: 1 / 2; }
+.thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .thumbnail img { transition: transform .35s ease; }
   .thumbnail:hover img { transform: scale(1.025); }
@@ -280,8 +244,11 @@ h2, h3 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 
 .viewer-bar button { min-height: 44px; padding: 0 10px; color: var(--muted); }
 .preview img {
   display: block;
-  width: min(1254px, calc(100vw - 28px), max(160px, calc(100dvh - 132px)));
+  width: auto;
   height: auto;
+  max-width: calc(100vw - 28px);
+  max-height: max(160px, calc(100dvh - 132px));
+  margin-inline: auto;
 }
 .preview > .download { margin: 2px 16px; }
 @media (max-width: 640px) {
@@ -294,6 +261,10 @@ h2, h3 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 
     mask-image: linear-gradient(#000 86%, transparent);
   }
   .gallery-header::after { display: none; }
+  .keqing .cover {
+    width: 100%;
+    mask-image: linear-gradient(#000 86%, transparent);
+  }
   .hero-copy { padding: 4px var(--gutter) 24px; }
   h1 { margin: 6px 0; }
   .pack { margin-top: 14px; }

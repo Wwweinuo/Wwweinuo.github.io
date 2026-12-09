@@ -31,6 +31,19 @@
   --vp-c-text-2: #9ca3af;
 }
 
+.VPNavBarMenuLink[href$="/gallery/"]::before {
+  content: "";
+  width: 1px;
+  height: 24px;
+  margin-inline-end: 20px;
+  background: var(--vp-c-divider);
+}
+
+.VPNavScreenMenuLink[href$="/gallery/"] {
+  margin-block-start: 12px;
+  border-block-start: 1px solid var(--vp-c-divider);
+}
+
 /* HomePage Hero */
 .vp-home-hero {
   padding: 64px 24px;

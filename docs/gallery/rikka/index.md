@@ -1,12 +1,13 @@
 ---
 layout: page
-pageClass: rikka-gallery-page
+pageClass: gallery-page
 title: 六花头像画廊
-description: 浏览小鸟游六花的幻想战斗头像，下载单张 PNG 原图或整套作品。
+description: 浏览小鸟游六花的战斗插画、动画头像与趣图，下载单张原图或整套作品。
 ---
 
 <script setup>
-import RikkaGallery from './RikkaGallery.vue'
+import GalleryAlbum from '../GalleryAlbum.vue'
+import { rikka } from '../albums'
 </script>
 
-<RikkaGallery />
+<GalleryAlbum :album="rikka" />
