@@ -1,6 +1,70 @@
 {
   "rikka": [
     {
+      "file": "rikka-christmas-01.png",
+      "name": "六花-圣诞节1.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2610641,
+      "alt": "六花披着红色斗篷在雪夜的街头伸出手，身后浮现紫色魔法阵"
+    },
+    {
+      "file": "rikka-christmas-02.png",
+      "name": "六花-圣诞节2.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 3182086,
+      "alt": "水彩画中，六花围着白色针织围巾，双手捧着红色圣诞礼盒"
+    },
+    {
+      "file": "rikka-christmas-03.png",
+      "name": "六花-圣诞节3.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2284862,
+      "alt": "戴着圣诞帽的Q版六花站在发光的魔法阵上，身旁是雪人和礼物"
+    },
+    {
+      "file": "rikka-christmas-04.png",
+      "name": "六花-圣诞节4.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2706444,
+      "alt": "六花怀抱魔法书，站在圣诞树旁仰望雪夜的满月"
+    },
+    {
+      "file": "rikka-christmas-05.png",
+      "name": "六花-圣诞节5.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2495702,
+      "alt": "六花坐在粉色礼盒间托着下巴，窗边摆着雪景水晶球"
+    },
+    {
+      "file": "rikka-christmas-06.png",
+      "name": "六花-圣诞节6.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 3812611,
+      "alt": "金色花纹和圣诞铃铛围成画框，身穿红裙的六花将手指轻抵唇边"
+    },
+    {
+      "file": "rikka-christmas-07.png",
+      "name": "六花-圣诞节7.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 3536153,
+      "alt": "六花坐在巨大的水晶球里，手捧魔法书，抬手接住发光的雪花"
+    },
+    {
+      "file": "rikka-christmas-08.png",
+      "name": "六花-圣诞节8.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 3153905,
+      "alt": "六花在壁炉和圣诞树旁捧着热饮，身边放着黑猫和兔子玩偶"
+    },
+    {
       "file": "mirror-sea.png",
       "name": "镜海逆流.png",
       "width": 1254,
