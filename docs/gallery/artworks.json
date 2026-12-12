@@ -81,14 +81,6 @@
       "alt": "六花手持黑伞回望，夕阳穿过钟楼破碎的彩窗"
     },
     {
-      "file": "aurora-rift.png",
-      "name": "极光裂界.png",
-      "width": 1254,
-      "height": 1254,
-      "bytes": 2845815,
-      "alt": "极光下的冰原裂开，六花的金瞳和掌心的火星同时亮起"
-    },
-    {
       "file": "rikka.png",
       "name": "六花.png",
       "width": 1280,
@@ -143,14 +135,6 @@
       "height": 1254,
       "bytes": 1729104,
       "alt": "窗边的六花戴着白色眼罩，握拳竖起拇指"
-    },
-    {
-      "file": "rikka-07.png",
-      "name": "六花7.png",
-      "width": 1254,
-      "height": 1254,
-      "bytes": 1668564,
-      "alt": "暮色中的六花站在窗边，背后是紫色天空"
     },
     {
       "file": "rikka-08.png",

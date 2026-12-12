@@ -44,12 +44,8 @@ async function preview(artwork: Artwork) {
           <img :src="asset(thumbnailFile(art))" :alt="art.alt" :width="art.width" :height="art.height" loading="lazy" decoding="async" />
         </a>
         <figcaption>
-          <div>
-            <h3>{{ artworkTitle(art) }}</h3>
-            <p class="file-meta">{{ art.width }} × {{ art.height }} · {{ fileFormat(art) }} · {{ fileSize(art.bytes) }}</p>
-          </div>
-          <a class="download" :href="asset(art.file)" :download="art.name"
-             :aria-label="'下载原图：' + artworkTitle(art)"><span class="download-icon" aria-hidden="true"></span>下载原图</a>
+          <h3>{{ artworkTitle(art) }}</h3>
+          <p class="file-meta">{{ art.width }} × {{ art.height }} · {{ fileFormat(art) }} · {{ fileSize(art.bytes) }}</p>
         </figcaption>
       </figure>
     </div>
@@ -209,13 +205,13 @@ figure {
   .thumbnail img { transition: transform .35s ease; }
   .thumbnail:hover img { transform: scale(1.025); }
 }
-figcaption, .viewer-bar {
+.viewer-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-figcaption { flex-wrap: wrap; padding: 14px clamp(12px, 1.4vw, 20px); }
+figcaption { padding: 14px clamp(12px, 1.4vw, 20px); }
 h2, h3 { font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.35; }
 .file-meta {
   margin-top: 4px;
