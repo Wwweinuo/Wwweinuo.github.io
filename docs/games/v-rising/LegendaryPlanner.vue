@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { artifacts, floors, materials, type Start } from './legendary'
 
 const target = ref('天启')
+onMounted(() => {
+  const id = new URLSearchParams(location.search).get('weapon')
+  const match = artifacts.find(a => a.icon === id)
+  if (match) target.value = match.name
+})
 const start = ref<Start>('raw')
 const rooms = ref<(typeof floors[number])[]>([])
 const item = computed(() => artifacts.find(a => a.name === target.value))
@@ -85,6 +90,7 @@ function iconUrl(icon: string) {
           商人选「{{ item.kind }}」<template v-if="item.kind === '反手刃'">，两种传说共用这一类</template>。
           <template v-if="start === 'raw'">暗银解锁 · {{ item.unlock }}。</template>
           <template v-if="start !== 'sanguine'">血劫配方 · {{ item.kind === '鞭' ? '西蒙·贝尔蒙特' : '阅览室' }}，无瑕{{ item.gem }} × 1。</template>
+          <a :href="withBase('/games/v-rising/builds?weapon=' + item.icon)">查看对应流派 →</a>
         </template>
         <template v-else>反手刃需要两把。已选的起始进度应用于全部 15 件。</template>
       </div>

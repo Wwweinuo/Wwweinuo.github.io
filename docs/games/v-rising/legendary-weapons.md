@@ -3,7 +3,7 @@ category: 传说武器
 date: '2026-12-15'
 aside: false
 outline: false
-order: 0
+order: 1
 version: '1.1 · PvE'
 description: 夜族崛起 15 件传说武器的碎片获取、暗银与血劫底材、无瑕宝石和玛瑙之泪，按地板加成计算全部原料。
 ---
