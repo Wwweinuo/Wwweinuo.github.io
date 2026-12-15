@@ -48,6 +48,7 @@ export default withMermaid(defineConfig({
       { text: '友链', link: '/friends/' },
       { text: '关于', link: '/about/' },
       { text: '画廊', link: '/gallery/', activeMatch: '^/gallery(?:/|$)' },
+      { text: '游戏攻略', link: '/games/', activeMatch: '^/games(?:/|$)' },
     ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Wwweinuo' },

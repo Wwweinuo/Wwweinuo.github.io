@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" width="1440" height="480">
+  <title>血月下的山巅古堡</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#171834"/><stop offset=".34" stop-color="#432a4c"/>
+      <stop offset=".6" stop-color="#a84450"/><stop offset=".74" stop-color="#f47a5e"/><stop offset="1" stop-color="#33213d"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffbd75"/><stop offset=".36" stop-color="#ff6550" stop-opacity=".8"/>
+      <stop offset=".7" stop-color="#ee3947" stop-opacity=".42"/><stop offset="1" stop-color="#f93b57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".3" y2="1">
+      <stop stop-color="#ffe8b3"/><stop offset=".45" stop-color="#ffad77"/><stop offset="1" stop-color="#f75b49"/>
+    </linearGradient>
+    <linearGradient id="fog" x2="0" y2="1">
+      <stop stop-color="#de6b72" stop-opacity="0"/><stop offset=".55" stop-color="#fd8a7d" stop-opacity=".55"/><stop offset="1" stop-color="#d75762" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stone">
+      <stop stop-color="#773043"/><stop offset=".34" stop-color="#441f38"/><stop offset=".36" stop-color="#251b33"/><stop offset="1" stop-color="#17162b"/>
+    </linearGradient>
+    <pattern id="stars" width="287" height="137" patternUnits="userSpaceOnUse" fill="#ffdcbd">
+      <circle cx="17" cy="45" r="1.2"/><circle cx="149" cy="101" r=".8"/><circle cx="91" cy="30" r="1"/>
+      <circle cx="233" cy="52" r="1.3"/><circle cx="189" cy="76" r=".7"/><circle cx="222" cy="106" r=".8"/>
+      <circle cx="123" cy="44" r=".9"/><circle cx="265" cy="133" r=".8"/><circle cx="50" cy="129" r="1.1"/>
+    </pattern>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="fir" d="M0 0-3-21-27-17-12-33-24-29-10-45-19-42-8-59-16-55-6-70-11-68-4-81-8-79 0-112 7-81 4-83 11-67 6-70 15-54 9-58 20-41 10-45 24-28 12-32 28-16 3-21 2 0Z"/>
+    <g id="pines">
+      <use href="#fir" transform="translate(0 3) scale(.72)"/><use href="#fir" x="24"/>
+      <use href="#fir" transform="translate(47 -1) scale(.6)"/><use href="#fir" transform="translate(65 6) scale(.9)"/>
+      <use href="#fir" transform="translate(93 2) scale(1.23)"/><use href="#fir" transform="translate(117 6) scale(.7)"/>
+      <use href="#fir" transform="translate(132 0) scale(.91)"/>
+    </g>
+    <g id="wood">
+      <use href="#pines"/><use href="#pines" transform="translate(244 0) scale(-.82 .84)"/>
+      <use href="#pines" x="257"/><use href="#pines" transform="translate(396 0) scale(1.22 .82)"/>
+      <path d="M0-21H555V30H0Z"/>
+    </g>
+    <path id="bat" d="M-32-13Q-14-14-3-3L-3-8 0-5 4-8 3-3Q20-15 33-12 21-8 20 0 13-2 10 5 5 2 0 11-6 2-10 5-13-2-21 0-19-7-32-13Z"/>
+    <path id="light" fill="#ffae66" d="M-2 0v-11l2-5 2 5V0Z"/>
+    <g id="tower">
+      <path fill="url(#stone)" d="M-19 0v-94h-5v-11h48v11h-5V0Z"/>
+      <path fill="#171629" d="M-30-105Q-16-116-11-141L-3-174 0-201 3-173 15-128 29-105Z"/>
+      <path fill="#b84a48" d="M-30-105Q-16-116-11-141L-2-177-10-123-19-105ZM-20-94h2v70h-2Z"/>
+      <path fill="#161426" d="M-22-103v-22l4 22h36l4-22v25h-44ZM-22-94h44v4h-44ZM-21-53h42v4h-42Z"/>
+      <use href="#light" x="-12" y="-66"/><use href="#light" y="-66"/><use href="#light" x="10" y="-66"/>
+      <use href="#light" x="-12" y="-24"/><use href="#light" x="10" y="-24"/>
+      <path d="M0-194q10-4 14-1t19 0q-6 7-16 6l8 4q-12 1-25-3Z" fill="#872339"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1440v480H0Z"/>
+  <ellipse cx="927" cy="200" rx="550" ry="360" fill="url(#halo)"/>
+  <path fill="url(#stars)" opacity=".64" d="M0 0h1440v242H0Z"/>
+  <circle cx="930" cy="188" r="120" fill="url(#moon)"/>
+  <path fill="#ffdda1" opacity=".35" d="M815 165q19-91 119-94-68 12-76 46l-19 3 10 9-23 11Z"/>
+  <g fill="#221c3b" opacity=".47">
+    <path d="M0 105 188 44l67 18 85-13 71 10 67 30 111 13 18 11 138 10-215 4-75-12-68 16-160-16L0 191ZM1440 30l-51-8-78 31-79-2-39 19-98 7 158 10 53-6 73 17 61-13Z"/>
+    <path d="M310 160l135-16 59 11 47-7 136 36 121 3 91 13-186-2-102 10-168-29ZM1440 115l-125 8-55 25-64-8-88 25-131 13 267 8 64-13 63 7 69-4Z"/>
+  </g>
+  <path fill="#ff976b" opacity=".43" d="M570 164l196-2 39-8 35 7 44 4-105 8ZM656 229l68-6 56 4 66-13 101 15-144 6Z"/>
+  <path fill="#6e3149" d="M0 308 234 127l15 15 29-8 76 72 70 14 26 28 74-22 53 26 85-20 88 46 27-8 52 20 97 8 177-35 33 18 43-46 54-15 65-55 29 5 39-18 104 21v307H0Z"/>
+  <path fill="#47243f" d="M0 218l110-22 88 14 73-19 135 85 48-8 47 25 99-18 69 40 52-6 49 27 177-27 169 3 62-30 53-5 67-62 42 6 100-59v318H0Z"/>
+  <g fill="#49233d">
+    <use href="#wood" transform="translate(404 317) rotate(7) scale(.48 .45)"/>
+    <use href="#wood" transform="translate(660 337) scale(.48 .29)"/>
+    <use href="#wood" transform="translate(1160 319) rotate(-12) scale(.63 .45)"/>
+  </g>
+  <path fill="url(#fog)" d="M0 275h1440v120H0Z"/>
+  <g transform="translate(1005 298)">
+    <path fill="#20172e" d="M-112 24v-53h8v-10h13v10h10v-10h13v10h22v-55h94v-14h14v72h51V32Z"/>
+    <use href="#tower" transform="translate(-85 8) scale(.54 .62)"/>
+    <use href="#tower" transform="translate(65 3) scale(.77 .95)"/>
+    <use href="#tower" transform="translate(20 -29) scale(1.05 1.05)"/>
+    <use href="#tower" transform="translate(-38 -6) scale(.67 .88)"/>
+    <path d="M-41 0v-78L0-126 72-85v85" fill="#181629"/>
+    <path d="M-32 0v-83L0-123V0" fill="#51233a"/>
+    <path d="M-43-73 0-131 38-74 0-117Z" fill="#121427"/>
+    <circle cy="-72" r="10" fill="#ff895b"/>
+    <path d="M0-85v26m-13-13h26m-21-8 16 16m-16 0 16-16" stroke="#241b2b" stroke-width="2.5"/>
+    <use href="#light" transform="translate(-20 -22) scale(1.3 1.8)"/>
+    <use href="#light" transform="translate(0 -22) scale(1.3 1.8)"/>
+    <use href="#light" transform="translate(20 -22) scale(1.3 1.8)"/>
+    <use href="#tower" transform="translate(-55 13) scale(.67 .53)"/>
+    <use href="#tower" transform="translate(53 15) scale(.65 .68)"/>
+    <use href="#tower" transform="translate(106 27) scale(.5 .59)"/>
+    <use href="#tower" transform="translate(-121 33) scale(.38 .43)"/>
+    <path fill="#141425" d="M-127 31v-9l17-12h20l30-12 19 2 16-10h64L57 5l50 10 22 19Z"/>
+  </g>
+  <path fill="#1b172b" d="M777 448l13-59 47-15 21-42 25-14 31-4 8-13 78-7 96 6 21 14 13-3 33 33 20 7 24 36 42 17 34 76H766Z"/>
+  <path fill="#743144" opacity=".63" d="M784 410l53-36 21-42 25-14 32-4-28 19-13 31-23 12 24-33-18 11-17 26ZM901 341l25-21 24-8-18 18-4 36-5-21-23 22Z"/>
+  <g fill="#211930">
+    <use href="#wood" transform="translate(131 285) rotate(12) scale(.92 .69)"/>
+    <use href="#wood" transform="translate(614 382) rotate(7) scale(.58 .51)"/>
+    <use href="#wood" transform="translate(1088 380) rotate(-9) scale(.76 .57)"/>
+    <path d="M0 240l221 11 350 114 181 25 88 33 148-25 76-24 135-19 241-89v214H0Z"/>
+  </g>
+  <path fill="url(#fog)" opacity=".53" d="M0 357h1440v125H0Z"/>
+  <g fill="#0e1122">
+    <use href="#wood" transform="translate(-28 305) rotate(10) scale(1.12 1.35)"/>
+    <use href="#wood" transform="translate(520 440) rotate(9) scale(.89 .76)"/>
+    <use href="#wood" transform="translate(1008 486) rotate(-14) scale(1.25 1.04)"/>
+    <use href="#fir" transform="translate(1297 417) scale(1.82 2.25)"/>
+    <use href="#fir" transform="translate(1388 378) scale(2.9 3.4)"/>
+    <path d="M0 249l530 140 252 70 252-12 406-127v160H0Z"/>
+  </g>
+  <g fill="#23162c">
+    <use href="#bat" transform="translate(842 173) rotate(-12) scale(.56)"/>
+    <use href="#bat" transform="translate(809 138) rotate(18) scale(.28)"/>
+    <use href="#bat" transform="translate(886 144) rotate(15) scale(.33)"/>
+    <use href="#bat" transform="translate(782 204) rotate(-14) scale(.87)"/>
+    <use href="#bat" transform="translate(713 215) rotate(10) scale(.39)"/>
+    <use href="#bat" transform="translate(1197 107) rotate(-19) scale(.5)"/>
+    <use href="#bat" transform="translate(1161 136) rotate(6) scale(.29)"/>
+  </g>
+  <path fill="#fff" opacity=".095" filter="url(#paper)" d="M0 0h1440v480H0Z"/>
+</svg>
